@@ -1,0 +1,230 @@
+#include<stdio.h>
+#include<string.h>
+
+struct bank
+{
+    int id;
+    char name[50];
+    float balance;
+};
+
+struct bank acc[100];
+int count=0;
+
+void createAccount()
+{
+    printf("\nEnter Account ID: ");
+    scanf("%d",&acc[count].id);
+
+    printf("Enter Name: ");
+    scanf("%s",acc[count].name);
+
+    printf("Enter Initial Balance: ");
+    scanf("%f",&acc[count].balance);
+
+    count++;
+
+    printf("Account Created Successfully!\n");
+}
+
+void depositMoney()
+{
+    int id,i;
+    float amt;
+
+    printf("Enter Account ID: ");
+    scanf("%d",&id);
+
+    for(i=0;i<count;i++)
+    {
+        if(acc[i].id==id)
+        {
+            printf("Enter Deposit Amount: ");
+            scanf("%f",&amt);
+
+            acc[i].balance+=amt;
+
+            printf("Updated Balance = %.2f\n",acc[i].balance);
+            return;
+        }
+    }
+
+    printf("Account Not Found\n");
+}
+
+void withdrawMoney()
+{
+    int id,i;
+    float amt;
+
+    printf("Enter Account ID: ");
+    scanf("%d",&id);
+
+    for(i=0;i<count;i++)
+    {
+        if(acc[i].id==id)
+        {
+            printf("Enter Withdraw Amount: ");
+            scanf("%f",&amt);
+
+            if(acc[i].balance>=amt)
+            {
+                acc[i].balance-=amt;
+                printf("Updated Balance = %.2f\n",acc[i].balance);
+            }
+            else
+            {
+                printf("Insufficient Balance\n");
+            }
+            return;
+        }
+    }
+
+    printf("Account Not Found\n");
+}
+
+void transferMoney()
+{
+    int from,to,i,s=-1,r=-1;
+    float amt;
+
+    printf("Enter Sender ID: ");
+    scanf("%d",&from);
+
+    printf("Enter Receiver ID: ");
+    scanf("%d",&to);
+
+    printf("Enter Amount: ");
+    scanf("%f",&amt);
+
+    for(i=0;i<count;i++)
+    {
+        if(acc[i].id==from)
+            s=i;
+
+        if(acc[i].id==to)
+            r=i;
+    }
+
+    if(s==-1 || r==-1)
+    {
+        printf("Account Not Found\n");
+        return;
+    }
+
+    if(acc[s].balance>=amt)
+    {
+        acc[s].balance-=amt;
+        acc[r].balance+=amt;
+
+        printf("Transfer Successful\n");
+    }
+    else
+    {
+        printf("Insufficient Balance\n");
+    }
+}
+
+void searchAccount()
+{
+    int id,i;
+
+    printf("Enter Account ID: ");
+    scanf("%d",&id);
+
+    for(i=0;i<count;i++)
+    {
+        if(acc[i].id==id)
+        {
+            printf("\nID      : %d",acc[i].id);
+            printf("\nName    : %s",acc[i].name);
+            printf("\nBalance : %.2f\n",acc[i].balance);
+            return;
+        }
+    }
+
+    printf("Account Not Found\n");
+}
+
+void deleteAccount()
+{
+    int id,i,j;
+
+    printf("Enter Account ID: ");
+    scanf("%d",&id);
+
+    for(i=0;i<count;i++)
+    {
+        if(acc[i].id==id)
+        {
+            for(j=i;j<count-1;j++)
+            {
+                acc[j]=acc[j+1];
+            }
+
+            count--;
+
+            printf("Account Deleted Successfully\n");
+            return;
+        }
+    }
+
+    printf("Account Not Found\n");
+}
+
+void displayAll()
+{
+    int i;
+
+    if(count==0)
+    {
+        printf("No Accounts Available\n");
+        return;
+    }
+
+    printf("\n---------------------------------------------\n");
+    printf("ID\tNAME\tBALANCE\n");
+    printf("---------------------------------------------\n");
+
+    for(i=0;i<count;i++)
+    {
+        printf("%d\t%s\t%.2f\n",acc[i].id,acc[i].name,acc[i].balance);
+    }
+}
+
+int main()
+{
+    int choice;
+
+    do
+    {
+        printf("\n\n===== BANK MANAGEMENT SYSTEM =====");
+        printf("\n1.Create Account");
+        printf("\n2.Deposit Money");
+        printf("\n3.Withdraw Money");
+        printf("\n4.Transfer Money");
+        printf("\n5.Search Account");
+        printf("\n6.Delete Account");
+        printf("\n7.Display All Accounts");
+        printf("\n8.Exit");
+
+        printf("\nEnter Choice: ");
+        scanf("%d",&choice);
+
+        switch(choice)
+        {
+            case 1: createAccount(); break;
+            case 2: depositMoney(); break;
+            case 3: withdrawMoney(); break;
+            case 4: transferMoney(); break;
+            case 5: searchAccount(); break;
+            case 6: deleteAccount(); break;
+            case 7: displayAll(); break;
+            case 8: printf("Thank You!\n"); break;
+            default: printf("Invalid Choice\n");
+        }
+
+    }while(choice!=8);
+
+    return 0;
+}
